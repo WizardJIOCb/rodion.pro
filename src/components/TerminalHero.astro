@@ -48,7 +48,7 @@ const lines = lang === 'ru'
             <span class="text-text">{line.text}</span>
           </>
         ) : (
-          <span class="text-muted ml-4">{line.text}</span>
+          i === 1 ? <h1 class="text-muted ml-4 font-normal text-inherit">{line.text}</h1> : <span class="text-muted ml-4">{line.text}</span>
         )}
       </div>
     ))}

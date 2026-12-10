@@ -29,12 +29,11 @@ export default defineConfig({
     }),
     mdx(),
     sitemap({
-      i18n: {
-        defaultLocale: 'ru',
-        locales: {
-          ru: 'ru-RU',
-          en: 'en-US',
-        },
+      filter: (page) => {
+        const path = new URL(page).pathname.replace(/\/$/, '') || '/';
+        return !['/ru', '/en', '/alt', '/ru/old'].includes(path)
+          && !/^\/(?:ru\/|en\/)?activity(?:\/|$)/.test(path)
+          && !path.startsWith('/admin/');
       },
     }),
   ],
